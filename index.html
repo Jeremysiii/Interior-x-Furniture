@@ -21,30 +21,20 @@
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#approach">Materials</a></li>
+        <li><a href="#catalog">Catalog</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero -->
+  <!-- Hero — full-width background image -->
   <header class="hero">
+    <div class="hero-overlay"></div>
     <div class="hero-content">
       <p class="hero-eyebrow">Furniture &amp; Interior Design</p>
       <h1 class="hero-title">Homes with<br>warmth and<br>character.</h1>
       <p class="hero-subtitle">Refined furniture and interior design together &mdash;<br>every detail considered for how you live.</p>
-      <a href="#services" class="btn">Explore Services &rarr;</a>
-    </div>
-    <div class="hero-image">
-      <div class="hero-image-placeholder">
-        <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="400" height="500" rx="8" fill="#D4C4B0"/>
-          <path d="M100 350 Q200 250 300 350" stroke="#A08968" stroke-width="2" fill="none"/>
-          <circle cx="200" cy="200" r="60" fill="#C4B49A" opacity="0.5"/>
-          <rect x="150" y="300" width="100" height="80" rx="4" fill="#B8A88C" opacity="0.4"/>
-        </svg>
-        <span>Your Photo Here</span>
-      </div>
+      <a href="#services" class="btn btn-light">Explore Services &rarr;</a>
     </div>
   </header>
 
@@ -60,25 +50,11 @@
           <p>I bring refined furniture and interior design together to create homes with warmth and character. From the proportions of a sofa to the grain of a dining table, I consider how each detail belongs in the room.</p>
           <p>I plan the layout, guide your choice of materials, and select furniture with your way of living in mind. No excess, no compromise &mdash; just considered spaces built around the life you actually live.</p>
         </div>
-        <div class="about-stats">
-          <div class="stat">
-            <span class="stat-number">10+</span>
-            <span class="stat-label">Years Experience</span>
-          </div>
-          <div class="stat">
-            <span class="stat-number">150+</span>
-            <span class="stat-label">Projects Completed</span>
-          </div>
-          <div class="stat">
-            <span class="stat-number">40+</span>
-            <span class="stat-label">Happy Clients</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Services -->
+  <!-- Services — only Interior Design & Furniture -->
   <section class="section services" id="services">
     <div class="section-grid">
       <div class="section-label">
@@ -88,8 +64,8 @@
         <h2 class="section-title">What we do.</h2>
       </div>
     </div>
-    <div class="services-grid">
-      <div class="service-card">
+    <div class="services-grid services-two">
+      <div class="service-card" onclick="document.getElementById('projects-interior').classList.toggle('show')">
         <span class="service-number">01</span>
         <h3 class="service-name">Interior Design</h3>
         <p class="service-desc">Complete spatial planning that balances beauty with how you actually use your home, every day.</p>
@@ -98,91 +74,313 @@
           <li>Colour &amp; Material Schemes</li>
           <li>Lighting Design</li>
         </ul>
+        <span class="service-cta">View Projects &rarr;</span>
       </div>
-      <div class="service-card">
+      <div class="service-card" onclick="document.getElementById('projects-furniture').classList.toggle('show')">
         <span class="service-number">02</span>
-        <h3 class="service-name">Furniture Selection</h3>
+        <h3 class="service-name">Furniture</h3>
         <p class="service-desc">Curating furniture that fits your space, your style, and your way of living &mdash; not just the room&rsquo;s dimensions.</p>
         <ul class="service-details">
           <li>Bespoke Furniture Sourcing</li>
           <li>Proportion &amp; Scale Planning</li>
           <li>Upholstery &amp; Finish Guidance</li>
         </ul>
+        <span class="service-cta">View Projects &rarr;</span>
       </div>
-      <div class="service-card">
-        <span class="service-number">03</span>
-        <h3 class="service-name">Material Consultation</h3>
-        <p class="service-desc">Guiding your choice of wood, stone, fabric, and finishes so every surface feels right and lasts.</p>
-        <ul class="service-details">
-          <li>Wood &amp; Stone Selection</li>
-          <li>Textile &amp; Fabric Pairing</li>
-          <li>Finish &amp; Hardware Details</li>
-        </ul>
+    </div>
+
+    <!-- Interior Design Projects (hidden by default) -->
+    <div class="projects-panel" id="projects-interior">
+      <div class="projects-header">
+        <h3>Interior Design &mdash; Completed Projects</h3>
+        <button class="projects-close" onclick="document.getElementById('projects-interior').classList.remove('show')">&times;</button>
       </div>
-      <div class="service-card">
-        <span class="service-number">04</span>
-        <h3 class="service-name">Project Management</h3>
-        <p class="service-desc">End-to-end coordination from concept to completion, so you can focus on enjoying the result.</p>
-        <ul class="service-details">
-          <li>Contractor Coordination</li>
-          <li>Timeline &amp; Budget Planning</li>
-          <li>On-Site Supervision</li>
-        </ul>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-image-placeholder">Photo</div>
+          <h4>Project 1</h4>
+          <p>Description coming soon</p>
+        </div>
+        <div class="project-card">
+          <div class="project-image-placeholder">Photo</div>
+          <h4>Project 2</h4>
+          <p>Description coming soon</p>
+        </div>
+        <div class="project-card">
+          <div class="project-image-placeholder">Photo</div>
+          <h4>Project 3</h4>
+          <p>Description coming soon</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Furniture Projects (hidden by default) -->
+    <div class="projects-panel" id="projects-furniture">
+      <div class="projects-header">
+        <h3>Furniture &mdash; Completed Projects</h3>
+        <button class="projects-close" onclick="document.getElementById('projects-furniture').classList.remove('show')">&times;</button>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-image-placeholder">Photo</div>
+          <h4>Project 1</h4>
+          <p>Description coming soon</p>
+        </div>
+        <div class="project-card">
+          <div class="project-image-placeholder">Photo</div>
+          <h4>Project 2</h4>
+          <p>Description coming soon</p>
+        </div>
+        <div class="project-card">
+          <div class="project-image-placeholder">Photo</div>
+          <h4>Project 3</h4>
+          <p>Description coming soon</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Approach / Materials That Matter -->
-  <section class="section approach" id="approach">
-    <div class="approach-header">
-      <p class="eyebrow">Materials That Matter</p>
-      <h2 class="section-title">Honest materials,<br>lasting spaces.</h2>
-      <p class="approach-intro">We work with wood, stone, metal, and natural textiles &mdash; chosen for their beauty, durability, and the way they age with grace.</p>
+  <!-- Furniture Catalog -->
+  <section class="section catalog" id="catalog">
+    <div class="catalog-header">
+      <p class="eyebrow">Furniture Catalog</p>
+      <h2 class="section-title">Our collection.</h2>
+      <p class="catalog-intro">Browse our curated range of furniture &mdash; each piece selected for quality, comfort, and enduring style.</p>
     </div>
-    <div class="principles-grid">
-      <div class="principle">
-        <div class="principle-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M16 24h16M24 16v16" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <h4>Walnut</h4>
-        <p>Warm. Enduring. Rich grain that deepens with time.</p>
+
+    <!-- Category Cards Grid — like reference image -->
+    <div class="catalog-grid" id="catalog-grid">
+      <!-- Each card: photo + category name. Click to expand product list below. -->
+    </div>
+
+    <!-- Product Detail Panel (shown when a category is clicked) -->
+    <div class="product-panel" id="product-panel">
+      <div class="product-panel-header">
+        <h3 id="product-panel-title">Category</h3>
+        <button class="projects-close" onclick="closeProductPanel()">&times;</button>
       </div>
-      <div class="principle">
-        <div class="principle-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M16 24l6 6 10-12" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <h4>Travertine</h4>
-        <p>Textured. Timeless. Each piece uniquely formed by nature.</p>
-      </div>
-      <div class="principle">
-        <div class="principle-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <h4>Linen</h4>
-        <p>Natural. Considered. A quiet softness that invites rest.</p>
-      </div>
-      <div class="principle">
-        <div class="principle-icon">
-          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 36c0-12 24-12 24-24" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="12" cy="36" r="4" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="36" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <h4>Bronze</h4>
-        <p>Subtle. Lasting. Hardware and accents that age beautifully.</p>
+      <div class="product-panel-grid" id="product-panel-grid">
+        <!-- Products injected by JS -->
       </div>
     </div>
   </section>
+
+  <script>
+  // ========== CATALOG DATA ==========
+  // Each category has a placeholder scene image and sample products.
+  // Replace placeholder images and product data with real ones later.
+  const catalogData = {
+    "Bar Stool": {
+      scene: "products/bar-stool/CHM-BS41.png",
+      products: [
+        { name: "CHM-BS41", dims: "W48 × D50 × H95 cm", price: "", img: "products/bar-stool/CHM-BS41.png" },
+        { name: "CM-BS01", dims: "W46 × D48 × H98 cm", price: "", img: "products/bar-stool/CM-BS01.png" },
+        { name: "CM-BS02", dims: "W45 × D48 × H90 cm", price: "", img: "products/bar-stool/CM-BS02.png" },
+        { name: "CM-BS03", dims: "W47 × D50 × H95 cm", price: "", img: "products/bar-stool/CM-BS03.png" },
+        { name: "CM-BS04", dims: "W52 × D50 × H92 cm", price: "", img: "products/bar-stool/CM-BS04.png" },
+        { name: "CM-BS05", dims: "W50 × D52 × H105 cm", price: "", img: "products/bar-stool/CM-BS05.png" },
+        { name: "CM-BS06", dims: "W43 × D45 × H100 cm", price: "", img: "products/bar-stool/CM-BS06.png" },
+        { name: "CM-BS07", dims: "W45 × D48 × H92 cm", price: "", img: "products/bar-stool/CM-BS07.png" },
+        { name: "CM-BS08", dims: "W50 × D52 × H95 cm", price: "", img: "products/bar-stool/CM-BS08.png" },
+        { name: "CM-BS09", dims: "W52 × D50 × H105 cm", price: "", img: "products/bar-stool/CM-BS09.png" },
+        { name: "CM-BS10", dims: "W43 × D45 × H100 cm", price: "", img: "products/bar-stool/CM-BS10.png" },
+        { name: "CM-BS11", dims: "W48 × D48 × H95 cm", price: "", img: "products/bar-stool/CM-BS11.png" },
+        { name: "CM-BS13", dims: "W48 × D48 × H108 cm", price: "", img: "products/bar-stool/CM-BS13.png" },
+        { name: "CM-BS14", dims: "W42 × D38 × H65 cm", price: "", img: "products/bar-stool/CM-BS14.png" },
+        { name: "CM-BS15", dims: "W40 × D38 × H70 cm", price: "", img: "products/bar-stool/CM-BS15.png" },
+        { name: "CM-BS16", dims: "W50 × D48 × H100 cm", price: "", img: "products/bar-stool/CM-BS16.png" },
+        { name: "CM-BS17", dims: "W48 × D50 × H95 cm", price: "", img: "products/bar-stool/CM-BS17.png" },
+        { name: "CM-BS18", dims: "W44 × D46 × H98 cm", price: "", img: "products/bar-stool/CM-BS18.png" },
+        { name: "CM-BS19", dims: "W46 × D50 × H100 cm", price: "", img: "products/bar-stool/CM-BS19.png" },
+        { name: "CM-BS20", dims: "W46 × D48 × H92 cm", price: "", img: "products/bar-stool/CM-BS20.png" }
+      ]
+    },
+    "Bed Frame": {
+      scene: "",
+      products: [
+        { name: "Walnut Platform Bed", dims: "W160 × D200 × H85 cm", price: "RM 4,500", img: "" },
+        { name: "Oak Slatted Bed", dims: "W180 × D200 × H90 cm", price: "RM 5,200", img: "" },
+        { name: "Upholstered Panel Bed", dims: "W160 × D200 × H120 cm", price: "RM 3,800", img: "" }
+      ]
+    },
+    "Bedside": {
+      scene: "",
+      products: [
+        { name: "Walnut Nightstand", dims: "W50 × D40 × H55 cm", price: "RM 1,200", img: "" },
+        { name: "Oak Bedside Table", dims: "W45 × D38 × H50 cm", price: "RM 980", img: "" }
+      ]
+    },
+    "Bench": {
+      scene: "",
+      products: [
+        { name: "Entryway Bench", dims: "W120 × D40 × H45 cm", price: "RM 1,800", img: "" },
+        { name: "Dining Bench", dims: "W150 × D38 × H45 cm", price: "RM 1,500", img: "" }
+      ]
+    },
+    "Chaise Lounge": {
+      scene: "",
+      products: [
+        { name: "Linen Chaise", dims: "W170 × D75 × H80 cm", price: "RM 3,600", img: "" },
+        { name: "Bouclé Daybed", dims: "W190 × D80 × H75 cm", price: "RM 4,200", img: "" }
+      ]
+    },
+    "Coffee Table": {
+      scene: "",
+      products: [
+        { name: "Travertine Round Table", dims: "Ø90 × H38 cm", price: "RM 3,200", img: "" },
+        { name: "Walnut Coffee Table", dims: "W120 × D60 × H40 cm", price: "RM 2,500", img: "" },
+        { name: "Oak Oval Table", dims: "W110 × D65 × H38 cm", price: "RM 2,800", img: "" }
+      ]
+    },
+    "Console Table": {
+      scene: "",
+      products: [
+        { name: "Slim Walnut Console", dims: "W120 × D35 × H80 cm", price: "RM 2,200", img: "" },
+        { name: "Stone Top Console", dims: "W140 × D40 × H85 cm", price: "RM 3,500", img: "" }
+      ]
+    },
+    "Dining Chair": {
+      scene: "",
+      products: [
+        { name: "Woven Seat Chair", dims: "W52 × D55 × H80 cm", price: "RM 850", img: "" },
+        { name: "Upholstered Dining Chair", dims: "W50 × D56 × H82 cm", price: "RM 1,100", img: "" },
+        { name: "Solid Oak Chair", dims: "W48 × D52 × H78 cm", price: "RM 780", img: "" }
+      ]
+    },
+    "Dining Table": {
+      scene: "",
+      products: [
+        { name: "Solid Walnut Table", dims: "W200 × D100 × H75 cm", price: "RM 6,800", img: "" },
+        { name: "Round Oak Table", dims: "Ø130 × H75 cm", price: "RM 4,500", img: "" },
+        { name: "Extendable Table", dims: "W180–240 × D95 × H75 cm", price: "RM 5,500", img: "" }
+      ]
+    },
+    "Display Cabinet": {
+      scene: "",
+      products: [
+        { name: "Glass Front Cabinet", dims: "W90 × D40 × H180 cm", price: "RM 4,800", img: "" },
+        { name: "Open Shelf Display", dims: "W100 × D35 × H190 cm", price: "RM 3,200", img: "" }
+      ]
+    },
+    "Dressing Table": {
+      scene: "",
+      products: [
+        { name: "Vanity Desk", dims: "W100 × D50 × H75 cm", price: "RM 2,800", img: "" },
+        { name: "Compact Dresser", dims: "W80 × D45 × H75 cm", price: "RM 2,200", img: "" }
+      ]
+    },
+    "Lounge Chair": {
+      scene: "",
+      products: [
+        { name: "Rattan Lounge Chair", dims: "W70 × D80 × H75 cm", price: "RM 2,500", img: "" },
+        { name: "Leather Accent Chair", dims: "W72 × D78 × H80 cm", price: "RM 3,800", img: "" }
+      ]
+    },
+    "Ottoman": {
+      scene: "",
+      products: [
+        { name: "Round Bouclé Ottoman", dims: "Ø60 × H42 cm", price: "RM 1,200", img: "" },
+        { name: "Rectangular Ottoman", dims: "W80 × D50 × H40 cm", price: "RM 1,500", img: "" }
+      ]
+    },
+    "Side Table": {
+      scene: "",
+      products: [
+        { name: "Marble Side Table", dims: "Ø45 × H55 cm", price: "RM 1,600", img: "" },
+        { name: "Wooden Side Table", dims: "W50 × D40 × H50 cm", price: "RM 980", img: "" }
+      ]
+    },
+    "Sideboard": {
+      scene: "",
+      products: [
+        { name: "Walnut Sideboard", dims: "W180 × D45 × H80 cm", price: "RM 5,200", img: "" },
+        { name: "Oak Credenza", dims: "W160 × D40 × H75 cm", price: "RM 4,500", img: "" }
+      ]
+    },
+    "Sofa": {
+      scene: "",
+      products: [
+        { name: "3-Seater Bouclé Sofa", dims: "W220 × D95 × H80 cm", price: "RM 6,500", img: "" },
+        { name: "2-Seater Linen Sofa", dims: "W170 × D90 × H78 cm", price: "RM 4,200", img: "" },
+        { name: "L-Shape Modular Sofa", dims: "W280 × D180 × H82 cm", price: "RM 9,800", img: "" }
+      ]
+    },
+    "Stool": {
+      scene: "",
+      products: [
+        { name: "Low Wooden Stool", dims: "W40 × D35 × H45 cm", price: "RM 580", img: "" },
+        { name: "Upholstered Stool", dims: "W42 × D38 × H48 cm", price: "RM 750", img: "" }
+      ]
+    },
+    "Work Booth": {
+      scene: "",
+      products: [
+        { name: "Single Work Booth", dims: "W120 × D70 × H130 cm", price: "RM 5,500", img: "" },
+        { name: "Double Work Booth", dims: "W180 × D80 × H135 cm", price: "RM 8,200", img: "" }
+      ]
+    }
+  };
+
+  // ========== RENDER CATALOG ==========
+  const grid = document.getElementById('catalog-grid');
+
+  Object.keys(catalogData).forEach(category => {
+    const card = document.createElement('div');
+    card.className = 'catalog-card fade-in';
+    card.onclick = () => openCategory(category);
+
+    const scene = catalogData[category].scene;
+    const imgHTML = scene
+      ? `<img src="${scene}" alt="${category}" class="catalog-card-img">`
+      : `<div class="catalog-card-placeholder"><span>${category.charAt(0)}</span></div>`;
+
+    card.innerHTML = `
+      ${imgHTML}
+      <div class="catalog-card-label">
+        <h4>${category}</h4>
+        <span class="catalog-card-count">${catalogData[category].products.length} items</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // catalog cards will be observed by the main IntersectionObserver below
+
+  function openCategory(category) {
+    const panel = document.getElementById('product-panel');
+    const title = document.getElementById('product-panel-title');
+    const pgrid = document.getElementById('product-panel-grid');
+
+    title.textContent = category;
+    pgrid.innerHTML = '';
+
+    catalogData[category].products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      const imgHTML = p.img
+        ? `<img src="${p.img}" alt="${p.name}" class="product-card-img">`
+        : `<div class="product-card-placeholder"></div>`;
+
+      card.innerHTML = `
+        ${imgHTML}
+        <div class="product-card-info">
+          <h4>${p.name}</h4>
+          <p class="product-dims">${p.dims}</p>
+          ${p.price ? `<p class="product-price">${p.price}</p>` : ''}
+        </div>
+      `;
+      pgrid.appendChild(card);
+    });
+
+    panel.classList.add('show');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function closeProductPanel() {
+    document.getElementById('product-panel').classList.remove('show');
+  }
+  </script>
 
   <!-- CTA Banner -->
   <section class="cta-banner">
@@ -258,7 +456,7 @@
           <h5>Navigate</h5>
           <a href="#about">About</a>
           <a href="#services">Services</a>
-          <a href="#approach">Materials</a>
+          <a href="#catalog">Catalog</a>
           <a href="#contact">Contact</a>
         </div>
         <div class="footer-col">
@@ -309,7 +507,7 @@
       });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.service-card, .principle, .stat, .contact-item, .about-text, .section-title, .hero-title, .hero-subtitle, .hero-eyebrow').forEach(el => {
+    document.querySelectorAll('.service-card, .catalog-card, .contact-item, .about-text, .section-title, .hero-title, .hero-subtitle, .hero-eyebrow, .project-card').forEach(el => {
       el.classList.add('fade-in');
       observer.observe(el);
     });
