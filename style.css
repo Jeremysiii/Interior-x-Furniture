@@ -275,6 +275,7 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
 
 .hero-title {
   color: #fff;
+  white-space: nowrap;
   margin-bottom: var(--space-md);
 }
 
