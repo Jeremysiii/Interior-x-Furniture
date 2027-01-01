@@ -6,7 +6,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -135,27 +135,72 @@
 
   <!-- Furniture Catalog -->
   <section class="section catalog" id="catalog">
-    <div class="catalog-header">
-      <p class="eyebrow">Furniture Catalog</p>
-      <h2 class="section-title">Our collection.</h2>
-      <p class="catalog-intro">Browse our curated range of furniture &mdash; each piece selected for quality, comfort, and enduring style.</p>
-    </div>
 
-    <!-- Category Cards Grid — like reference image -->
-    <div class="catalog-grid" id="catalog-grid">
-      <!-- Each card: photo + category name. Click to expand product list below. -->
-    </div>
-
-    <!-- Product Detail Panel (shown when a category is clicked) -->
-    <div class="product-panel" id="product-panel">
-      <div class="product-panel-header">
-        <h3 id="product-panel-title">Category</h3>
-        <button class="projects-close" onclick="closeProductPanel()">&times;</button>
+    <!-- VIEW 1: Category Grid -->
+    <div id="catalog-view-grid">
+      <div class="catalog-header">
+        <p class="eyebrow">Furniture Catalog</p>
+        <h2 class="section-title">Our collection.</h2>
+        <p class="catalog-intro">Browse our curated range of furniture &mdash; each piece selected for quality, comfort, and enduring style.</p>
       </div>
-      <div class="product-panel-grid" id="product-panel-grid">
-        <!-- Products injected by JS -->
+      <div class="catalog-grid" id="catalog-grid">
+        <!-- Category cards injected by JS -->
       </div>
     </div>
+
+    <!-- VIEW 2: Product Listing (shown when a category is clicked) -->
+    <div id="catalog-view-listing" class="catalog-view-hidden">
+      <div class="catalog-page-inner">
+        <div class="catalog-breadcrumb">
+          <a href="javascript:void(0)" onclick="showCatalogGrid()">All Categories</a>
+          <span class="breadcrumb-sep">/</span>
+          <span id="listing-category-name">Category</span>
+        </div>
+        <div class="listing-header">
+          <h2 class="listing-title" id="listing-title">Category</h2>
+          <span class="listing-count" id="listing-count">0 products</span>
+        </div>
+        <div class="listing-grid" id="listing-grid">
+          <!-- Product cards injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: Product Detail (shown when a product is clicked) -->
+    <div id="catalog-view-detail" class="catalog-view-hidden">
+      <div class="catalog-page-inner">
+        <div class="catalog-breadcrumb">
+          <a href="javascript:void(0)" onclick="showCatalogGrid()">All Categories</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="javascript:void(0)" id="detail-back-category" onclick="backToListing()">Category</a>
+          <span class="breadcrumb-sep">/</span>
+          <span id="detail-product-name">Product</span>
+        </div>
+        <div class="detail-layout">
+          <div class="detail-gallery">
+            <div class="detail-main-img-wrap">
+              <img id="detail-main-img" src="" alt="Product">
+            </div>
+          </div>
+          <div class="detail-info">
+            <h2 class="detail-title" id="detail-title">Product Name</h2>
+            <p class="detail-price" id="detail-price"></p>
+            <div class="detail-specs">
+              <div class="detail-spec-row">
+                <span class="detail-spec-label">Dimensions</span>
+                <span class="detail-spec-value" id="detail-dims">—</span>
+              </div>
+              <div class="detail-spec-row">
+                <span class="detail-spec-label">Category</span>
+                <span class="detail-spec-value" id="detail-category">—</span>
+              </div>
+            </div>
+            <a href="https://wa.me/60179049107?text=Hi%2C%20I%27m%20interested%20in%20this%20product" target="_blank" class="btn btn-full detail-enquiry-btn">Enquire via WhatsApp &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </section>
 
   <script>
@@ -315,6 +360,7 @@
   };
 
   // ========== RENDER CATALOG ==========
+  let currentCategory = '';
   const grid = document.getElementById('catalog-grid');
 
   Object.keys(catalogData).forEach(category => {
@@ -337,41 +383,84 @@
     grid.appendChild(card);
   });
 
-  // catalog cards will be observed by the main IntersectionObserver below
+  function showCatalogGrid() {
+    document.getElementById('catalog-view-grid').classList.remove('catalog-view-hidden');
+    document.getElementById('catalog-view-listing').classList.add('catalog-view-hidden');
+    document.getElementById('catalog-view-detail').classList.add('catalog-view-hidden');
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   function openCategory(category) {
-    const panel = document.getElementById('product-panel');
-    const title = document.getElementById('product-panel-title');
-    const pgrid = document.getElementById('product-panel-grid');
+    currentCategory = category;
+    const data = catalogData[category];
 
-    title.textContent = category;
-    pgrid.innerHTML = '';
+    document.getElementById('listing-category-name').textContent = category;
+    document.getElementById('listing-title').textContent = category;
+    document.getElementById('listing-count').textContent = data.products.length + ' products';
 
-    catalogData[category].products.forEach(p => {
+    const lgrid = document.getElementById('listing-grid');
+    lgrid.innerHTML = '';
+
+    data.products.forEach((p, idx) => {
       const card = document.createElement('div');
-      card.className = 'product-card';
+      card.className = 'listing-product-card';
+      card.onclick = () => openProduct(category, idx);
 
       const imgHTML = p.img
-        ? `<img src="${p.img}" alt="${p.name}" class="product-card-img">`
-        : `<div class="product-card-placeholder"></div>`;
+        ? `<img src="${p.img}" alt="${p.name}" class="listing-product-img">`
+        : `<div class="listing-product-placeholder"></div>`;
 
       card.innerHTML = `
         ${imgHTML}
-        <div class="product-card-info">
+        <div class="listing-product-info">
           <h4>${p.name}</h4>
-          <p class="product-dims">${p.dims}</p>
-          ${p.price ? `<p class="product-price">${p.price}</p>` : ''}
+          ${p.price ? `<p class="listing-product-price">${p.price}</p>` : ''}
         </div>
       `;
-      pgrid.appendChild(card);
+      lgrid.appendChild(card);
     });
 
-    panel.classList.add('show');
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('catalog-view-grid').classList.add('catalog-view-hidden');
+    document.getElementById('catalog-view-listing').classList.remove('catalog-view-hidden');
+    document.getElementById('catalog-view-detail').classList.add('catalog-view-hidden');
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function closeProductPanel() {
-    document.getElementById('product-panel').classList.remove('show');
+  function openProduct(category, idx) {
+    const p = catalogData[category].products[idx];
+
+    document.getElementById('detail-back-category').textContent = category;
+    document.getElementById('detail-product-name').textContent = p.name;
+    document.getElementById('detail-title').textContent = p.name;
+    document.getElementById('detail-dims').textContent = p.dims;
+    document.getElementById('detail-category').textContent = category;
+
+    const priceEl = document.getElementById('detail-price');
+    priceEl.textContent = p.price || '';
+    priceEl.style.display = p.price ? 'block' : 'none';
+
+    const mainImg = document.getElementById('detail-main-img');
+    if (p.img) {
+      mainImg.src = p.img;
+      mainImg.style.display = 'block';
+      mainImg.parentElement.classList.remove('no-img');
+    } else {
+      mainImg.style.display = 'none';
+      mainImg.parentElement.classList.add('no-img');
+    }
+
+    // Update WhatsApp link with product name
+    const waBtn = document.querySelector('.detail-enquiry-btn');
+    waBtn.href = 'https://wa.me/60179049107?text=' + encodeURIComponent('Hi, I\'m interested in ' + p.name + ' (' + category + ')');
+
+    document.getElementById('catalog-view-grid').classList.add('catalog-view-hidden');
+    document.getElementById('catalog-view-listing').classList.add('catalog-view-hidden');
+    document.getElementById('catalog-view-detail').classList.remove('catalog-view-hidden');
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function backToListing() {
+    openCategory(currentCategory);
   }
   </script>
 
@@ -500,7 +589,7 @@
       });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.service-poster, .catalog-card, .contact-item, .about-text, .section-title, .hero-title, .hero-subtitle, .hero-eyebrow, .project-card').forEach(el => {
+    document.querySelectorAll('.service-poster, .catalog-card, .listing-product-card, .contact-item, .about-text, .section-title, .hero-title, .hero-subtitle, .hero-eyebrow, .project-card').forEach(el => {
       el.classList.add('fade-in');
       observer.observe(el);
     });
