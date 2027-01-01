@@ -378,6 +378,7 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
   text-align: center;
   color: #fff;
   pointer-events: none;
+  width: 80%;
 }
 
 .service-poster-title {
@@ -394,9 +395,9 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
   font-weight: 300;
   line-height: 1.6;
   opacity: 0.85;
-  max-width: 320px;
   margin: 0 auto;
   text-align: justify;
+  text-align-last: center;
 }
 
 
@@ -980,3 +981,5 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
 }
 
 successfully downloaded text file (SHA: 019e94e55e69db1c093d776bdb16f410fed03066)
+
+successfully downloaded text file (SHA: 548bb66986d6b792c7ed9302fba85bf16d5fd651)
