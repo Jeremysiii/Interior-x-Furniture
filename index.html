@@ -6,7 +6,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -178,6 +178,9 @@
         </div>
         <div class="detail-layout">
           <div class="detail-gallery">
+            <div class="detail-thumbs" id="detail-thumbs">
+              <!-- Thumbnails injected by JS -->
+            </div>
             <div class="detail-main-img-wrap">
               <img id="detail-main-img" src="" alt="Product">
             </div>
@@ -439,9 +442,25 @@
     priceEl.textContent = p.price || '';
     priceEl.style.display = p.price ? 'block' : 'none';
 
+    // Build thumbnail gallery — supports imgs[] array or single img
+    const imgs = p.imgs || (p.img ? [p.img] : []);
+    const thumbsContainer = document.getElementById('detail-thumbs');
+    thumbsContainer.innerHTML = '';
+
+    imgs.forEach((imgSrc, i) => {
+      const thumb = document.createElement('div');
+      thumb.className = 'detail-thumb' + (i === 0 ? ' active' : '');
+      thumb.onclick = () => selectDetailImg(imgSrc, i);
+      thumb.innerHTML = '<img src="' + imgSrc + '" alt="View ' + (i + 1) + '">';
+      thumbsContainer.appendChild(thumb);
+    });
+
+    // Show/hide thumbnail strip
+    thumbsContainer.style.display = imgs.length > 0 ? 'flex' : 'none';
+
     const mainImg = document.getElementById('detail-main-img');
-    if (p.img) {
-      mainImg.src = p.img;
+    if (imgs.length > 0) {
+      mainImg.src = imgs[0];
       mainImg.style.display = 'block';
       mainImg.parentElement.classList.remove('no-img');
     } else {
@@ -457,6 +476,13 @@
     document.getElementById('catalog-view-listing').classList.add('catalog-view-hidden');
     document.getElementById('catalog-view-detail').classList.remove('catalog-view-hidden');
     document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function selectDetailImg(src, idx) {
+    document.getElementById('detail-main-img').src = src;
+    document.querySelectorAll('.detail-thumb').forEach(function(t, i) {
+      t.classList.toggle('active', i === idx);
+    });
   }
 
   function backToListing() {
@@ -597,9 +623,3 @@
 
 </body>
 </html>
-
-successfully downloaded text file (SHA: 9559e3311caad85d7afd3beeae4a196f649ae7b3)
-
-successfully downloaded text file (SHA: 80677a203452fa46816f0ec5e1d9cd573b3b4c70)
-
-successfully downloaded text file (SHA: 3631d5b72436971af62cd8b79e3a7b63b11e0eed)
