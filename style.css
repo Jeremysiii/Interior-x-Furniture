@@ -737,16 +737,13 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
   width: 100%;
   background: #fff;
   border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .detail-main-img-wrap img {
   width: 100%;
   height: auto;
-  object-fit: contain;
+  display: block;
+  border-radius: 12px;
   padding: var(--space-md);
 }
 
