@@ -696,6 +696,7 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
   display: grid;
   grid-template-columns: 80px 1fr;
   gap: var(--space-sm);
+  align-items: start;
 }
 
 .detail-thumbs {
@@ -737,6 +738,7 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
   width: 100%;
   background: #fff;
   border-radius: 12px;
+  overflow: visible;
 }
 
 .detail-main-img-wrap img {
