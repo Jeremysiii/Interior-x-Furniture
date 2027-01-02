@@ -6,7 +6,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -187,6 +187,7 @@
           </div>
           <div class="detail-info">
             <h2 class="detail-title" id="detail-title">Product Name</h2>
+            <p class="detail-desc" id="detail-desc"></p>
             <p class="detail-price" id="detail-price"></p>
             <div class="detail-specs">
               <div class="detail-spec-row">
@@ -214,7 +215,7 @@
     "Bar Stool": {
       scene: "products/bar-stool/CHM-BS41.jpg",
       products: [
-        { name: "CHM-BS41", dims: "L480 × W530 × H1030 mm", price: "", imgs: ["products/bar-stool/CHM-BS41-1.jpg","products/bar-stool/CHM-BS41-2.jpg","products/bar-stool/CHM-BS41-3.jpg","products/bar-stool/CHM-BS41-4.jpg"], img: "products/bar-stool/CHM-BS41-1.jpg" },
+        { name: "CHM-BS41", desc: "Featuring charcoal grey upholstery, a curved open back and slim dark brown legs, the CHM-BS41 brings a clean, modern look to kitchen islands and bar counters. A padded seat and built-in footrest offer everyday comfort.", dims: "L480 × W530 × H1030 mm", price: "", imgs: ["products/bar-stool/CHM-BS41-1.jpg","products/bar-stool/CHM-BS41-2.jpg","products/bar-stool/CHM-BS41-3.jpg","products/bar-stool/CHM-BS41-4.jpg"], img: "products/bar-stool/CHM-BS41-1.jpg" },
         { name: "CM-BS01", dims: "W46 × D48 × H98 cm", price: "", img: "products/bar-stool/CM-BS01.jpg" },
         { name: "CM-BS02", dims: "W45 × D48 × H90 cm", price: "", img: "products/bar-stool/CM-BS02.jpg" },
         { name: "CM-BS03", dims: "W47 × D50 × H95 cm", price: "", img: "products/bar-stool/CM-BS03.jpg" },
@@ -437,6 +438,10 @@
     document.getElementById('detail-title').textContent = p.name;
     document.getElementById('detail-dims').textContent = p.dims;
     document.getElementById('detail-category').textContent = category;
+
+    const descEl = document.getElementById('detail-desc');
+    descEl.textContent = p.desc || '';
+    descEl.style.display = p.desc ? 'block' : 'none';
 
     const priceEl = document.getElementById('detail-price');
     priceEl.textContent = p.price || '';
